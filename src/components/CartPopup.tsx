@@ -27,11 +27,11 @@ export default function CartPopup({ open, onClose }: { open: boolean; onClose: (
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => { setMounted(true); }, []);
-  const threshold = launchOfferActive ? 100 : 299;
+  const threshold = launchOfferActive ? 100 : 249;
   const effectiveBundleSavings = launchOfferActive ? 0 : bundleSavingsInr;
   const netSubtotal = Math.max(0, subtotalInr - effectiveBundleSavings);
   const shipping = netSubtotal >= threshold ? 0 : 50;
-  const amountToFreeShipping = Math.max(0, threshold - subtotalInr);
+  const amountToFreeShipping = Math.max(0, threshold - netSubtotal);
 
   useEffect(() => {
     if (!open) return;
@@ -89,10 +89,10 @@ export default function CartPopup({ open, onClose }: { open: boolean; onClose: (
             <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 sm:px-7 sm:py-5">
               <div className="mb-4 rounded-2xl border border-[#E6D8EF] bg-gradient-to-r from-[#F8F2FB] to-[#FFF9F6] px-4 py-3">
                 <div className="flex items-center justify-between gap-3 text-xs">
-                  <span className="text-[#654D76]">{subtotalInr >= threshold ? "You’re eligible for free shipping!" : `Add ₹${amountToFreeShipping} more to get free shipping.`}</span>
-                  <span className="font-semibold text-[#7047A0]">{subtotalInr >= threshold ? "Unlocked ✓" : `₹${threshold}+`}</span>
+                  <span className="text-[#654D76]">{netSubtotal >= threshold ? "You’re eligible for free shipping!" : `Add ₹${amountToFreeShipping} more to get free shipping.`}</span>
+                  <span className="font-semibold text-[#7047A0]">{netSubtotal >= threshold ? "Unlocked ✓" : `₹${threshold}+`}</span>
                 </div>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#E8DDEC]"><div className="h-full rounded-full bg-gradient-to-r from-[#7047A0] to-[#C58A62] transition-all" style={{ width: `${Math.min(100, (subtotalInr / threshold) * 100)}%` }} /></div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#E8DDEC]"><div className="h-full rounded-full bg-gradient-to-r from-[#7047A0] to-[#C58A62] transition-all" style={{ width: `${Math.min(100, (netSubtotal / threshold) * 100)}%` }} /></div>
               </div>
 
               <div className="space-y-3">
