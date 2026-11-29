@@ -27,7 +27,7 @@ export default function CartPopup({ open, onClose }: { open: boolean; onClose: (
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => { setMounted(true); }, []);
-  const threshold = launchOfferActive ? 100 : 249;
+  const threshold = launchOfferActive ? 100 : 299;
   const effectiveBundleSavings = launchOfferActive ? 0 : bundleSavingsInr;
   const netSubtotal = Math.max(0, subtotalInr - effectiveBundleSavings);
   const shipping = netSubtotal >= threshold ? 0 : 50;
