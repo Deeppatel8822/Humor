@@ -27,7 +27,7 @@ export default function CartPage() {
   const effectiveBundleSavingsInr = launchOfferActive ? 0 : bundleSavingsInr;
   const netSubtotalInr = Math.max(0, subtotalInr - effectiveBundleSavingsInr);
   const shippingInr = netSubtotalInr >= freeShippingThresholdInr ? 0 : 50;
-  const amountToFreeShippingInr = Math.max(0, freeShippingThresholdInr - subtotalInr);
+  const amountToFreeShippingInr = Math.max(0, freeShippingThresholdInr - netSubtotalInr);
 
   async function handleCheckout() {
     setCheckingOut(true);
@@ -60,8 +60,8 @@ export default function CartPage() {
           <p className="text-sm text-[var(--muted)]">{launchOfferActive ? "Launch offer: prepaid only · Free shipping on ₹100+" : "Free shipping on orders ₹299+"}</p>
         </div>
 
-        <div className={"bg-white border border-[var(--line)] rounded-xl px-5 py-3 text-sm mb-8 " + (subtotalInr >= freeShippingThresholdInr ? "text-green-700" : "text-[var(--deep-wine)]")}>
-          {subtotalInr >= freeShippingThresholdInr
+        <div className={"bg-white border border-[var(--line)] rounded-xl px-5 py-3 text-sm mb-8 " + (netSubtotalInr >= freeShippingThresholdInr ? "text-green-700" : "text-[var(--deep-wine)]")}>
+          {netSubtotalInr >= freeShippingThresholdInr
             ? "🎉 You’re eligible for FREE shipping!"
             : "Add ₹" + amountToFreeShippingInr + " more to get FREE shipping."}
         </div>
