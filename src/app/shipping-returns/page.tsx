@@ -6,7 +6,7 @@ export const metadata = {
 };
 
 const shippingPoints = [
-  "Free shipping on all orders across India.",
+  "Free shipping on orders of ₹299 or more across India. Orders below ₹299 incur a ₹50 shipping charge.",
   "Orders are dispatched within 1–2 business days of confirmation.",
   "Delivery typically takes 3–5 business days, depending on location.",
   "You’ll receive a tracking link by email and SMS once your order ships.",
@@ -48,7 +48,7 @@ export default function ShippingReturnsPage() {
       <section className="max-w-7xl mx-auto px-5 md:px-8 py-14 md:py-16">
         <div className="grid md:grid-cols-2 gap-6">
           <article className="rounded-3xl border border-[var(--line)] bg-white p-7 md:p-9 shadow-sm">
-            <div className="flex items-start gap-4 mb-7"><div className="h-12 w-12 rounded-2xl bg-[var(--dusty-rose)]/25 text-[var(--deep-wine)] flex items-center justify-center"><TruckIcon /></div><div><h2 className="font-display text-2xl md:text-3xl text-[var(--deep-wine)]">Shipping</h2><p className="text-sm text-[var(--muted)] mt-1">Fast, reliable and free across India.</p></div></div>
+            <div className="flex items-start gap-4 mb-7"><div className="h-12 w-12 rounded-2xl bg-[var(--dusty-rose)]/25 text-[var(--deep-wine)] flex items-center justify-center"><TruckIcon /></div><div><h2 className="font-display text-2xl md:text-3xl text-[var(--deep-wine)]">Shipping</h2><p className="text-sm text-[var(--muted)] mt-1">Fast, reliable shipping across India.</p></div></div>
             <ul className="space-y-4">{shippingPoints.map((point) => <li key={point} className="flex gap-3 text-sm leading-6 text-[var(--ink)]/75"><CheckIcon /><span>{point}</span></li>)}</ul>
           </article>
 
@@ -66,7 +66,7 @@ export default function ShippingReturnsPage() {
         </div>
       </section>
 
-      <section className="border-y border-[var(--line)] bg-[var(--milk-sage)]/50"><div className="max-w-7xl mx-auto px-5 md:px-8 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0">{[["Free Shipping","On every order"],["Secure Payments","Safe & protected"],["Dermatologist Tested","Made for everyday care"],["Made in India","With care & quality"]].map(([title,text],index)=><div key={title} className={`text-center px-4 ${index>0?"md:border-l md:border-[var(--line)]":""}`}><p className="font-display text-lg text-[var(--deep-wine)]">{title}</p><p className="text-xs text-[var(--muted)] mt-1">{text}</p></div>)}</div></section>
+      <section className="border-y border-[var(--line)] bg-[var(--milk-sage)]/50"><div className="max-w-7xl mx-auto px-5 md:px-8 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0">{[["Free Shipping","On orders ₹299+"],["Secure Payments","Safe & protected"],["Dermatologist Tested","Made for everyday care"],["Made in India","With care & quality"]].map(([title,text],index)=><div key={title} className={`text-center px-4 ${index>0?"md:border-l md:border-[var(--line)]":""}`}><p className="font-display text-lg text-[var(--deep-wine)]">{title}</p><p className="text-xs text-[var(--muted)] mt-1">{text}</p></div>)}</div></section>
     </main>
   );
 }
